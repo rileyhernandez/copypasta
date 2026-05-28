@@ -3,7 +3,7 @@ use relm4::factory::FactoryVecDeque;
 use relm4::prelude::*;
 
 use crate::components::pasta_row::PastaComponent;
-use crate::config::{Pasta, Config};
+use crate::config::{Config, Pasta};
 
 pub struct App {
     pastas: FactoryVecDeque<PastaComponent>,
@@ -94,7 +94,10 @@ impl SimpleComponent for App {
                 gtk::glib::MainContext::default().spawn_local(async move {
                     if let Ok(Some(old_text)) = clipboard.read_text_future().await {
                         println!("Old clipboard content: '{}'", old_text);
-                        app_sender.input(Msg::PushPasta(Pasta { name: "archive".into(), content: old_text.into() }))
+                        app_sender.input(Msg::PushPasta(Pasta {
+                            name: "archive".into(),
+                            content: old_text.into(),
+                        }))
                     }
                     clipboard.set_text(&content);
                     println!("Copied to clipboard: '{}'", content);
@@ -109,7 +112,9 @@ impl SimpleComponent for App {
                 let mut guard = self.pastas.guard();
                 guard.push_back(pasta.clone());
                 self.config.push(pasta);
-                self.config.save_to_file().expect("Failed to sync config file.");
+                self.config
+                    .save_to_file()
+                    .expect("Failed to sync config file.");
             }
         }
     }

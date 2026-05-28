@@ -31,7 +31,9 @@ fn main() {
 
     let contents = std::fs::read_to_string(&config_path).expect("Failed to read config.toml");
 
-    let config: Config = toml::from_str::<Config>(&contents).expect("Failed to parse TOML configuration").with_path(config_path);
+    let config: Config = toml::from_str::<Config>(&contents)
+        .expect("Failed to parse TOML configuration")
+        .with_path(config_path);
 
     let app = RelmApp::new("io.github.rileyhernandez.copypasta");
     app.run::<App>(config);
